@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Inside the Club</p><h1>GALLERY</h1><p class="lead" style="margin-top:.6rem">A look inside the iron paradise. (Placeholder tiles — drop in real gym photography.)</p></div></section>
+<section class="section container"><div class="gallery-grid" id="galGrid"></div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>
+initLayout('gallery.html');
+document.getElementById('galGrid').innerHTML=GALLERY.map(g=>'<div class="ph '+g[1]+'"><span>'+g[0]+'</span></div>').join('');
+</script>
+</body></html>

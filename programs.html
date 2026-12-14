@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workout Programs — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Training</p><h1>WORKOUT PROGRAMS</h1><p class="lead" style="margin-top:.6rem">Coach-designed programs for every goal. Members get these assigned directly in their portal.</p></div></section>
+<section class="section container"><div class="grid g3" id="progGrid"></div></section>
+<section class="section" style="background:var(--bg2)"><div class="container center">
+  <h2>TRAIN BY MUSCLE GROUP</h2>
+  <div class="grid g3" style="margin-top:2rem" id="catGrid"></div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>
+initLayout('programs.html');
+const sample=[
+ {n:'Strength Foundation',c:'Full Body',l:'Beginner',d:'12 weeks · 3x/week',t:'Build squat, bench and deadlift strength from the ground up.'},
+ {n:'Hypertrophy Split',c:'Chest',l:'Intermediate',d:'8 weeks · 5x/week',t:'Classic bodybuilding push/pull/legs for maximum muscle growth.'},
+ {n:'Fat Burn Circuit',c:'Cardio',l:'All levels',d:'6 weeks · 4x/week',t:'High-intensity circuits paired with strength work to strip fat.'},
+ {n:'Powerlifting Peak',c:'Full Body',l:'Advanced',d:'10 weeks · 4x/week',t:'Peaking program for squat, bench and deadlift PRs.'},
+ {n:'Core & Abs Forge',c:'Abs',l:'Intermediate',d:'4 weeks · 3x/week',t:'Layered core training for strength and visible definition.'},
+ {n:'Mobility & Yoga',c:'Legs',l:'All levels',d:'Ongoing · 2x/week',t:'Recovery-focused flexibility work to keep you lifting pain-free.'}];
+document.getElementById('progGrid').innerHTML=sample.map(p=>'<div class="card reveal"><span class="badge orange">'+p.l+'</span><h3 style="margin-top:.7rem">'+p.n+'</h3><p class="lead" style="font-size:.88rem">'+p.t+'</p><p style="font-size:.8rem;color:var(--muted);margin-top:.7rem"><i class="fa-solid fa-clock"></i> '+p.d+' · <i class="fa-solid fa-tag"></i> '+p.c+'</p><a class="btn btn-ghost btn-sm" style="margin-top:1rem" href="register.html">Join to get assigned</a></div>').join('');
+const cats=[...new Set(DB.exercises.map(e=>e.category))];
+document.getElementById('catGrid').innerHTML=cats.map(c=>'<a class="card reveal" href="exercises.html" style="display:block"><h3>'+c.toUpperCase()+'</h3><p class="lead" style="font-size:.85rem">'+DB.exercises.filter(e=>e.category===c).length+' exercises in library</p></a>').join('');
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal Trainers — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Coaching</p><h1>PERSONAL TRAINERS</h1><p class="lead" style="margin-top:.6rem">Certified, experienced and obsessed with your progress.</p></div></section>
+<section class="section container"><div class="grid g4" id="trGrid"></div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>
+initLayout('trainers.html');
+document.getElementById('trGrid').innerHTML=DB.trainers.map(t=>
+ '<div class="card reveal center"><div style="aspect-ratio:1;border-radius:50%;max-width:130px;margin:0 auto 1rem;background:linear-gradient(140deg,#2a303a,#14171c);display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-user" style="font-size:2.4rem;color:var(--accent)"></i></div>'+
+ '<h3>'+esc(t.name)+'</h3><p style="color:var(--accent);font-size:.85rem;font-weight:600">'+esc(t.specialty)+'</p>'+
+ '<p class="lead" style="font-size:.84rem;margin:.6rem 0">'+esc(t.quals)+' · '+t.exp+' yrs experience</p>'+
+ '<p style="font-size:.8rem;color:var(--muted)"><i class="fa-solid fa-clock"></i> '+esc(t.avail)+'</p>'+
+ '<a class="btn btn-primary btn-sm" style="margin-top:1rem" href="contact.html">Book a Session</a></div>').join('');
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutrition & Diet Plans — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Fuel</p><h1>NUTRITION & DIET PLANS</h1><p class="lead" style="margin-top:.6rem">You can't out-train a bad diet. Sample plans below — members get personalised plans from their coach.</p></div></section>
+<section class="section container"><div class="grid g3" id="nuGrid"></div></section>
+<section class="section" style="background:var(--bg2)"><div class="container">
+  <h2 class="center">COACH RECOMMENDATIONS</h2>
+  <div class="grid g2" style="margin-top:2rem">
+    <div class="card"><h3>Protein First</h3><p class="lead" style="font-size:.9rem">Aim for 1.6–2.2 g of protein per kg of bodyweight daily. Spread it across 4+ meals for best muscle retention.</p></div>
+    <div class="card"><h3>Hydration = Performance</h3><p class="lead" style="font-size:.9rem">Drink 35 ml of water per kg bodyweight, more on training days. Dehydration of just 2% measurably cuts strength.</p></div>
+    <div class="card"><h3>Carbs Around Training</h3><p class="lead" style="font-size:.9rem">Place your largest carbohydrate meals before and after workouts to fuel sessions and recovery.</p></div>
+    <div class="card"><h3>Consistency Beats Perfection</h3><p class="lead" style="font-size:.9rem">An 80% adherence plan you follow for 6 months beats a perfect plan you quit in 2 weeks.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>
+initLayout('nutrition.html');
+document.getElementById('nuGrid').innerHTML=DB.nutrition.map(n=>
+ '<div class="card reveal"><span class="badge orange">'+esc(n.type)+'</span><h3 style="margin-top:.7rem">'+esc(n.name)+'</h3>'+
+ '<div class="grid g2" style="margin:.8rem 0"><div class="kpi"><b>'+n.calories+'</b><span>kcal / day</span></div><div class="kpi"><b>'+n.protein+'g</b><span>protein / day</span></div></div>'+
+ '<p class="lead" style="font-size:.85rem">'+esc(n.meals)+'</p></div>').join('');
+</script>
+</body></html>

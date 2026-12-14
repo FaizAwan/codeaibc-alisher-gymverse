@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Fitness Club — Forge Your Strongest Self</title>
+<meta name="description" content="Premium gym management and training. Elite coaches, world-class equipment, real results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="kicker">Train · Fuel · Dominate</p>
+        <h1>FORGE YOUR<br><span style="color:var(--accent)">STRONGEST</span> SELF</h1>
+        <p class="lead">Ultimate Fitness Club is where serious bodies are built. Elite coaches, competition-grade iron, and a community that pushes you past every limit.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="register.html"><i class="fa-solid fa-dumbbell"></i> Start Training Today</a>
+          <a class="btn btn-ghost" href="membership.html">View Membership Plans</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt"></div>
+    </div>
+  </section>
+  <section class="stats-strip"><div class="container grid" id="statsStrip"></div></section>
+  <section class="section container center">
+    <p class="kicker reveal">Why UFC</p>
+    <h2 class="reveal">BUILT DIFFERENT</h2>
+    <p class="lead reveal" style="margin:1rem auto 2.5rem">Everything a serious athlete needs under one roof — and a management system that keeps your training on track.</p>
+    <div class="grid g4" style="text-align:left">
+      <div class="card reveal"><i class="fa-solid fa-dumbbell" style="color:var(--accent);font-size:1.6rem"></i><h3>Pro-Grade Equipment</h3><p class="lead" style="font-size:.9rem">Competition racks, calibrated plates, full free-weight floor.</p></div>
+      <div class="card reveal"><i class="fa-solid fa-user-chalkboard" style="color:var(--accent);font-size:1.6rem"></i><h3>Elite Coaches</h3><p class="lead" style="font-size:.9rem">Certified trainers with real competitive and coaching records.</p></div>
+      <div class="card reveal"><i class="fa-solid fa-chart-line" style="color:var(--accent);font-size:1.6rem"></i><h3>Progress Tracking</h3><p class="lead" style="font-size:.9rem">Workout plans, attendance and progress charts in your portal.</p></div>
+      <div class="card reveal"><i class="fa-solid fa-heart-pulse" style="color:var(--accent);font-size:1.6rem"></i><h3>Recovery Zone</h3><p class="lead" style="font-size:.9rem">Sauna, pool, mobility studio — recover as hard as you train.</p></div>
+    </div>
+  </section>
+  <section class="section" style="background:var(--bg2)">
+    <div class="container center">
+      <p class="kicker reveal">Membership</p>
+      <h2 class="reveal">CHOOSE YOUR COMMITMENT</h2>
+      <div class="grid g4" style="margin-top:2.5rem;text-align:left" id="homePlans"></div>
+      <a class="btn btn-ghost reveal" style="margin-top:2rem" href="membership.html">See all 8 plans <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+  <section class="section container center">
+    <p class="kicker reveal">Testimonials</p>
+    <h2 class="reveal">REAL PEOPLE. REAL RESULTS.</h2>
+    <div class="grid g3" style="margin-top:2.5rem;text-align:left" id="homeReviews"></div>
+  </section>
+  <section class="section" style="background:linear-gradient(120deg,#1a0d0b,#0b0d10)">
+    <div class="container center reveal">
+      <h2>YOUR FIRST WORKOUT IS FREE</h2>
+      <p class="lead" style="margin:.8rem auto 1.6rem">Walk in, get a full tour, meet a coach, and lift with us — no commitment.</p>
+      <a class="btn btn-primary" href="register.html">Claim Free Session</a>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+<script>initLayout('index.html');document.getElementById('heroArt').innerHTML=heroSVG();renderHome();</script>
+</body>
+</html>

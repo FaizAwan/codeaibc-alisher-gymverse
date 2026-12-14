@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Get in Touch</p><h1>CONTACT US</h1></div></section>
+<section class="section container"><div class="grid" style="grid-template-columns:1fr 1fr;gap:2rem" id="ctGrid">
+  <div class="card">
+    <h3>Send us a message</h3>
+    <form id="contactForm" style="margin-top:1rem">
+      <div class="form-row">
+        <div class="field"><label for="cName">Name</label><input id="cName" required></div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required></div>
+      </div>
+      <div class="field"><label for="cSubject">Subject</label><select id="cSubject"><option>General</option><option>Membership</option><option>Personal Training</option><option>Corporate</option></select></div>
+      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" required></textarea></div>
+      <button class="btn btn-primary">Send Message</button>
+      <div class="form-msg" id="contactMsg"></div>
+    </form>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:1rem"><h3><i class="fa-solid fa-location-dot" style="color:var(--accent)"></i> Visit Us</h3><p class="lead" style="font-size:.9rem" id="ctAddr"></p></div>
+    <div class="card" style="margin-bottom:1rem"><h3><i class="fa-solid fa-phone" style="color:var(--accent)"></i> Call Us</h3><p class="lead" style="font-size:.9rem" id="ctPhone"></p></div>
+    <div class="card"><h3><i class="fa-solid fa-clock" style="color:var(--accent)"></i> Hours</h3><p class="lead" style="font-size:.9rem" id="ctHours"></p></div>
+  </div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>
+initLayout('contact.html');initContactForm();
+ctAddr.textContent=DB.settings.address;ctPhone.textContent=DB.settings.phone+' · '+DB.settings.email;ctHours.textContent=DB.settings.hours;
+if(innerWidth<760)ctGrid.style.gridTemplateColumns='1fr';
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Membership Plans — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Pricing</p><h1>MEMBERSHIP PLANS</h1><p class="lead" style="margin-top:.6rem">Eight plans from a single day pass to all-inclusive VIP. No hidden fees, cancel anytime.</p></div></section>
+<section class="section container"><div class="grid g4" id="planGrid"></div></section>
+<section class="section" style="background:var(--bg2)"><div class="container center">
+  <h2>HOW SIGN-UP WORKS</h2>
+  <div class="grid g3" style="margin-top:2rem;text-align:left">
+    <div class="card"><h3>1. Register Online</h3><p class="lead" style="font-size:.9rem">Create your account and pick a plan — takes under two minutes.</p></div>
+    <div class="card"><h3>2. Pay Securely</h3><p class="lead" style="font-size:.9rem">Pay at reception (cash/transfer) or online. Your membership activates instantly on confirmed payment.</p></div>
+    <div class="card"><h3>3. Start Training</h3><p class="lead" style="font-size:.9rem">Check in at the door, meet a coach, and your journey begins.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>initLayout('membership.html');document.getElementById('planGrid').innerHTML=DB.plans.map(planCard).join('');</script>
+</body></html>

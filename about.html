@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="banner"><div class="container"><p class="kicker">Our Story</p><h1>ABOUT ULTIMATE FITNESS CLUB</h1></div></section>
+<section class="section container">
+  <div class="grid" style="grid-template-columns:1.1fr .9fr;align-items:center" id="aboutGrid">
+    <div>
+      <h2>15 YEARS OF IRON, SWEAT AND RESULTS</h2>
+      <p class="lead" style="margin-top:1rem">Founded in 2010 by two competitive bodybuilders, Ultimate Fitness Club grew from a 200 m² garage gym into the city's premier strength facility. We believe fitness is a craft: progressive training, honest coaching, and a culture where every member — from first-timer to national-level athlete — belongs.</p>
+      <p class="lead" style="margin-top:1rem">Our mission is simple: give you the tools, the knowledge and the accountability to become stronger than yesterday.</p>
+      <div class="grid g2" style="margin-top:1.6rem">
+        <div class="card"><h3>Our Mission</h3><p class="lead" style="font-size:.88rem">Make elite-level training accessible, measurable and sustainable for everyone.</p></div>
+        <div class="card"><h3>Our Standard</h3><p class="lead" style="font-size:.88rem">Certified coaches, maintained equipment, zero ego, maximum effort.</p></div>
+      </div>
+    </div>
+    <div class="card" style="aspect-ratio:4/5;display:flex;align-items:flex-end;background:linear-gradient(160deg,#1b2027,#0e1116)"><p style="color:var(--muted);font-size:.8rem">[ Gym interior photo — replace with real photography ]</p></div>
+  </div>
+</section>
+<section class="section" style="background:var(--bg2)"><div class="container">
+  <h2 class="center">OUR TEAM CULTURE</h2>
+  <div class="grid g3" style="margin-top:2rem">
+    <div class="card reveal"><i class="fa-solid fa-fire" style="color:var(--accent);font-size:1.5rem"></i><h3>Discipline First</h3><p class="lead" style="font-size:.9rem">Motivation fades. Systems, habits and coaching keep you consistent.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-people-group" style="color:var(--accent);font-size:1.5rem"></i><h3>Community</h3><p class="lead" style="font-size:.9rem">Training partners, challenges and events that make showing up easy.</p></div>
+    <div class="card reveal"><i class="fa-solid fa-square-root-variable" style="color:var(--accent);font-size:1.5rem"></i><h3>Evidence-Based</h3><p class="lead" style="font-size:.9rem">Programs built on progressive overload and real data, not fads.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="site-footer"></footer>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/layout.js"></script><script src="js/app.js"></script>
+<script>initLayout('about.html');
+if(innerWidth<760)document.getElementById('aboutGrid').style.gridTemplateColumns='1fr';</script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard — Ultimate Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="index.html">ULTIMATE<span>FITNESS</span></a>
+    <nav class="side-nav" id="sideNav"></nav>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-top">
+      <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i> Menu</button>
+      <div style="display:flex;gap:.8rem;align-items:center">
+        <span id="adminWho" style="font-size:.88rem;color:var(--muted)"></span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn2"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+    <div id="adminView"></div>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/admin.js"></script><script src="js/admin2.js"></script>
+<script>
+const s=Auth.require(['admin','receptionist']);
+if(s){
+  document.getElementById('adminWho').textContent=s.name+' · '+s.role;
+  document.getElementById('logoutBtn2').onclick=()=>Auth.logout();
+  document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+  initAdmin(s);
+}
+</script>
+</body></html>
