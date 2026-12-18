@@ -1,52 +1,144 @@
-/* Existing styles ... (keep them) */
+/* ==============================
+   Ultimate Fitness Club – Style Sheet
+   ============================== */
 
-/* --- Hero Animations --- */
-.hero {
-  position: relative;
-  overflow: hidden;
-  perspective: 1000px;
-}
+/* 1. CSS Variables – Theme & Layout  */
+:root {
+  /* Colors */
+  --primary: #1a0d0b;
+  --accent: #ff8c00;
+  --bg1: #f9fafb;
+  --bg2: #e0e2e5;
+  --muted: #6b7280;
+  --text: #111827;
+  --shadow: rgba(0,0,0,.1);
 
-/* Parallax background */
-.hero-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 200%;
-  background: url('../images/hero-bg.jpg') center/cover no-repeat;
-  transform: translate3d(-25%, -25%, 0);
-  transition: transform 0.3s ease-out;
-}
+  /* Spacing & Sizing */
+  --spacing-sm: .5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --radius: .375rem;
+  --border: 1px solid var(--shadow);
 
-/* Bodybuilder SVG pulse */
-@keyframes pulse {
-  0%   { transform: scale(1); filter: brightness(1); }
-  50%  { transform: scale(1.02); filter: brightness(1.1); }
-  100% { transform: scale(1); filter: brightness(1); }
-}
-.hero-bodybuilder {
-  animation: pulse 3s ease-in-out infinite;
-}
+  /* Typography */
+  --font-base: 'Inter', sans-serif;
+  --font-display: 'Bebas Neue', cursive;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
-/* Section fade‑in on scroll */
-.section {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.section.visible {
-  opacity: 1;
-  transform: translateY(0);
+  /* Animation */
+  --anim-fast: .15s;
+  --anim-mid: .25s;
+  --anim-slow: .4s;
 }
 
-/* Reduce motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .hero-bodybuilder,
-  .section {
-    animation: none !important;
-    transition: none !important;
-  }
+/* 2. Reset & Base Styles */
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-base); color: var(--text); line-height:1.6; background:var(--bg1); }
+a { color:inherit; text-decoration:none; }
+button { cursor:pointer; border:none; background:none; }
+img { max-width:100%; height:auto; display:block; }
+
+/* 3. Utility Classes */
+.text-center { text-align:center; }
+.container { max-width: 1200px; margin-inline:auto; padding-inline:var(--spacing-md); }
+.grid { display:grid; gap:var(--spacing-lg); }
+.g4 { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+.g3 { grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+.center { display:flex; flex-direction:column; align-items:center; }
+.btn { display:inline-flex; align-items:center; gap:.5rem; font-weight:var(--font-weight-semibold); padding:var(--spacing-sm) var(--spacing-md); border-radius:var(--radius); transition:background var(--anim-mid),color var(--anim-mid); }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-ghost { background:transparent; border:var(--border); color:var(--text); }
+.btn-sm { font-size:.85rem; padding:var(--spacing-sm) var(--spacing-md); }
+.btn-primary:hover { background:darken(var(--accent),10%); }
+.btn-ghost:hover { background:var(--shadow); }
+
+/* 4. Header & Footer */
+#site-header, #site-footer { background:var(--primary); color:#fff; }
+#site-header .container, #site-footer .container { padding:var(--spacing-md) 0; }
+#site-footer p { font-size:.875rem; }
+
+/* 5. Hero Section */
+.hero { position:relative; overflow:hidden; background:linear-gradient(120deg,#1a0d0b,#0b0d10); color:#fff; padding:var(--spacing-lg) 0; }
+.hero-inner { display:flex; flex-direction:column; gap:var(--spacing-lg); max-width:800px; }
+.hero .kicker { font-size:1.25rem; font-weight:var(--font-weight-medium); }
+.hero h1 { font-family:var(--font-display); font-size:3rem; line-height:1.1; }
+.hero .lead { font-size:1.125rem; margin-top:.5rem; }
+.hero-cta { display:flex; flex-wrap:wrap; gap:var(--spacing-sm); margin-top:var(--spacing-lg); }
+.hero-cta .btn { margin-right:var(--spacing-sm); }
+
+/* Parallax placeholder */
+.hero-art { position:absolute; inset:0; z-index:-1; transform:translateZ(-1px) scale(1.2); will-change:transform; }
+
+/* 6. Stats Strip */
+.stats-strip { padding:var(--spacing-lg) 0; background:var(--bg2); }
+.stats-strip .grid { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); text-align:center; }
+
+/* 7. Card Styles */
+.card { background:#fff; padding:var(--spacing-lg); border-radius:var(--radius); box-shadow:0 2px 8px var(--shadow); }
+.card i { margin-bottom:.75rem; font-size:2rem; }
+.card h3 { margin-top:0; font-weight:var(--font-weight-semibold); }
+.card .lead { font-size:.9rem; }
+
+/* 8. Sections */
+.section { padding:var(--spacing-lg) 0; }
+.section h2 { margin-bottom:.75rem; font-size:2rem; }
+
+/* 9. Animations */
+@keyframes pulseGlow {
+  0%,100% { filter:brightness(1); }
+  50% { filter:brightness(1.2); }
+}
+@keyframes floatY {
+  0% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+  100% { transform:translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position:-200% 0; }
+  100% { background-position:200% 0; }
+}
+@keyframes heroFlood {
+  0% { background-position:0 0; }
+  100% { background-position:200% 0; }
+}
+@keyframes drawStroke {
+  0% { stroke-dashoffset:1000; }
+  100% { stroke-dashoffset:0; }
 }
 
-/* Existing style rules continue below... */
+/* 10. Utility – Loading Skeleton */
+.skeleton {
+  background:#e0e2e5;
+  position:relative;
+  overflow:hidden;
+}
+.skeleton::after {
+  content:'';
+  position:absolute;
+  top:0; left:-150%; width:150%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  animation:shimmer var(--anim-slow) linear infinite;
+}
+
+/* 11. Responsive Breakpoints */
+@media(min-width: 768px) {
+  .hero h1 { font-size:4rem; }
+  .hero-inner { flex-direction:row; justify-content:space-between; }
+  .hero-cta { justify-content:flex-start; }
+}
+
+@media(min-width: 1024px) {
+  .stats-strip .grid { grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+}
+
+/* 12. Accessibility & Reduced Motion */
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+/* 13. Misc */
+#toast { position:fixed; bottom:1rem; right:1rem; z-index:1000; }
